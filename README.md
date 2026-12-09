@@ -81,6 +81,40 @@ python3 tools/generate_samples.py
 duration) and is what the plugin reads to power its filters. Loops share the
 same BPM grid (120–128) so melodic and drum loops stack directly.
 
+## Extended library: 40,000 samples in downloadable packs
+
+On top of the 73 built-in samples, the library extends to **40,000 procedural
+samples** (still 100 % synthesized, still CC0), delivered as per-category
+packs so each download stays under GitHub's 2 GB release-asset limit:
+
+| Pack | Contents | Samples |
+|---|---|---|
+| `01_Drums_Essentials` | Kicks, snares, claps, hats, percussion, toms | 13,300 |
+| `02_Bass` | Bass one-shots (sub, saw, reese, FM, 808…) and bass loops | 5,500 |
+| `03_Leads_Vol1` | Lead phrases (supersaw, FM, square…) | 2,250 |
+| `04_Leads_Vol2` | Lead phrases + lead notes | 4,250 |
+| `05_Arps_Keys_Plucks` | Arpeggios, keys, plucks (incl. Karplus-Strong) | 3,500 |
+| `06_Voices` | Formant-synthesized voice chops, sung phrases, choir pads | 4,000 |
+| `07_Pads_Melodic_Loops` | Pads, chord progressions, melodic loops | 2,700 |
+| `08_FX_Drum_Loops` | Risers, impacts, sweeps, glitches + drum loops | 4,500 |
+
+Voices are synthesized with formant filters (vowels, vibrato, glides) — no
+real singer is recorded. Melodic content follows real scales and chord
+progressions, loops are exact bar lengths (120–140 BPM) and join seamlessly.
+
+**Installing a pack:** unzip it into the `Samples` folder next to the plugin
+(or anywhere, then use **Add folder...** in the plugin). Each pack carries
+its own `metadata.json`; the plugin scans pack folders recursively and merges
+their metadata automatically, so packs can be added or removed freely.
+
+**Regenerating the packs** (deterministic, parallel):
+
+```bash
+python3 tools/generate_pack.py --plan
+python3 tools/generate_pack.py --pack 06_Voices --out packs/ --jobs 8
+python3 tools/generate_pack.py --all --out packs/
+```
+
 ## License
 
 Plugin code: [MIT](LICENSE). Samples: CC0.
