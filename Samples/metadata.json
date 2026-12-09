@@ -1,0 +1,924 @@
+[
+  {
+    "file": "Kick_Deep_01.wav",
+    "name": "Deep Kick 01",
+    "category": "Kick",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "deep",
+      "sub",
+      "edm"
+    ],
+    "duration": 0.94
+  },
+  {
+    "file": "Kick_Deep_02.wav",
+    "name": "Deep Kick 02",
+    "category": "Kick",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "deep",
+      "long",
+      "house"
+    ],
+    "duration": 1.16
+  },
+  {
+    "file": "Kick_Punchy_01.wav",
+    "name": "Punchy Kick 01",
+    "category": "Kick",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "punchy",
+      "edm",
+      "festival"
+    ],
+    "duration": 0.5
+  },
+  {
+    "file": "Kick_Punchy_02.wav",
+    "name": "Punchy Kick 02",
+    "category": "Kick",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "punchy",
+      "short",
+      "edm"
+    ],
+    "duration": 0.38
+  },
+  {
+    "file": "Kick_Techno_01.wav",
+    "name": "Techno Kick 01",
+    "category": "Kick",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "techno",
+      "driving",
+      "rumble"
+    ],
+    "duration": 0.66
+  },
+  {
+    "file": "Kick_Techno_02.wav",
+    "name": "Techno Kick 02",
+    "category": "Kick",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "techno",
+      "hard",
+      "driving"
+    ],
+    "duration": 0.55
+  },
+  {
+    "file": "Kick_Afro_01.wav",
+    "name": "Afro Kick 01",
+    "category": "Kick",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "afro-house",
+      "warm",
+      "round"
+    ],
+    "duration": 0.82
+  },
+  {
+    "file": "Kick_Afro_02.wav",
+    "name": "Afro Kick 02",
+    "category": "Kick",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "afro-house",
+      "soft",
+      "groove"
+    ],
+    "duration": 0.88
+  },
+  {
+    "file": "Kick_House_01.wav",
+    "name": "House Kick 01",
+    "category": "Kick",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "house",
+      "classic"
+    ],
+    "duration": 0.72
+  },
+  {
+    "file": "Kick_Sub_01.wav",
+    "name": "Sub Kick 01",
+    "category": "Kick",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "sub",
+      "deep",
+      "melodic-techno"
+    ],
+    "duration": 1.32
+  },
+  {
+    "file": "Snare_Classic_01.wav",
+    "name": "Classic Snare 01",
+    "category": "Snare",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "snare",
+      "edm",
+      "house"
+    ],
+    "duration": 0.35
+  },
+  {
+    "file": "Snare_Classic_02.wav",
+    "name": "Classic Snare 02",
+    "category": "Snare",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "snare",
+      "edm",
+      "house"
+    ],
+    "duration": 0.35
+  },
+  {
+    "file": "Snare_Tight_01.wav",
+    "name": "Tight Snare 01",
+    "category": "Snare",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "snare",
+      "edm",
+      "house"
+    ],
+    "duration": 0.35
+  },
+  {
+    "file": "Snare_Bright_01.wav",
+    "name": "Bright Snare 01",
+    "category": "Snare",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "snare",
+      "edm",
+      "house"
+    ],
+    "duration": 0.35
+  },
+  {
+    "file": "Snare_Deep_01.wav",
+    "name": "Deep Snare 01",
+    "category": "Snare",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "snare",
+      "edm",
+      "house"
+    ],
+    "duration": 0.35
+  },
+  {
+    "file": "Clap_Classic_01.wav",
+    "name": "Classic Clap 01",
+    "category": "Clap",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "clap",
+      "house",
+      "afro-house"
+    ],
+    "duration": 0.45
+  },
+  {
+    "file": "Clap_Classic_02.wav",
+    "name": "Classic Clap 02",
+    "category": "Clap",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "clap",
+      "house",
+      "afro-house"
+    ],
+    "duration": 0.45
+  },
+  {
+    "file": "Clap_Wide_01.wav",
+    "name": "Wide Clap 01",
+    "category": "Clap",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "clap",
+      "house",
+      "afro-house"
+    ],
+    "duration": 0.45
+  },
+  {
+    "file": "Clap_Tight_01.wav",
+    "name": "Tight Clap 01",
+    "category": "Clap",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "clap",
+      "house",
+      "afro-house"
+    ],
+    "duration": 0.42
+  },
+  {
+    "file": "Clap_Afro_01.wav",
+    "name": "Afro Clap 01",
+    "category": "Clap",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "clap",
+      "house",
+      "afro-house"
+    ],
+    "duration": 0.45
+  },
+  {
+    "file": "Hat_Closed_01.wav",
+    "name": "Closed Hat 01",
+    "category": "Hat",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "closed",
+      "hat"
+    ],
+    "duration": 0.12
+  },
+  {
+    "file": "Hat_Closed_02.wav",
+    "name": "Closed Hat 02",
+    "category": "Hat",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "closed",
+      "hat",
+      "tight"
+    ],
+    "duration": 0.1
+  },
+  {
+    "file": "Hat_Closed_03.wav",
+    "name": "Closed Hat 03",
+    "category": "Hat",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "closed",
+      "hat",
+      "warm"
+    ],
+    "duration": 0.15
+  },
+  {
+    "file": "Hat_Closed_04.wav",
+    "name": "Closed Hat 04",
+    "category": "Hat",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "closed",
+      "hat",
+      "bright"
+    ],
+    "duration": 0.12
+  },
+  {
+    "file": "Hat_Open_01.wav",
+    "name": "Open Hat 01",
+    "category": "Hat",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "open",
+      "hat"
+    ],
+    "duration": 0.55
+  },
+  {
+    "file": "Hat_Open_02.wav",
+    "name": "Open Hat 02",
+    "category": "Hat",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "open",
+      "hat",
+      "long"
+    ],
+    "duration": 0.7
+  },
+  {
+    "file": "Hat_Open_03.wav",
+    "name": "Open Hat 03",
+    "category": "Hat",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "open",
+      "hat",
+      "bright"
+    ],
+    "duration": 0.45
+  },
+  {
+    "file": "Hat_Pedal_01.wav",
+    "name": "Pedal Hat 01",
+    "category": "Hat",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "pedal",
+      "hat",
+      "groove"
+    ],
+    "duration": 0.2
+  },
+  {
+    "file": "Perc_Shaker_01.wav",
+    "name": "Shaker 01",
+    "category": "Percussion",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "shaker",
+      "afro-house"
+    ],
+    "duration": 0.28
+  },
+  {
+    "file": "Perc_Shaker_02.wav",
+    "name": "Shaker 02",
+    "category": "Percussion",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "shaker",
+      "groove"
+    ],
+    "duration": 0.28
+  },
+  {
+    "file": "Perc_Tambourine_01.wav",
+    "name": "Tambourine 01",
+    "category": "Percussion",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "tambourine",
+      "house"
+    ],
+    "duration": 0.5
+  },
+  {
+    "file": "Perc_Conga_Hi_01.wav",
+    "name": "Conga Hi 01",
+    "category": "Percussion",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "conga",
+      "afro"
+    ],
+    "duration": 0.35
+  },
+  {
+    "file": "Perc_Conga_Lo_01.wav",
+    "name": "Conga Lo 01",
+    "category": "Percussion",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "conga",
+      "afro"
+    ],
+    "duration": 0.35
+  },
+  {
+    "file": "Perc_Bongo_01.wav",
+    "name": "Bongo 01",
+    "category": "Percussion",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "bongo",
+      "afro"
+    ],
+    "duration": 0.35
+  },
+  {
+    "file": "Perc_Rim_01.wav",
+    "name": "Rim 01",
+    "category": "Percussion",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "rim",
+      "percussion"
+    ],
+    "duration": 0.11
+  },
+  {
+    "file": "Perc_Woodblock_01.wav",
+    "name": "Woodblock 01",
+    "category": "Percussion",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "woodblock",
+      "percussion"
+    ],
+    "duration": 0.15
+  },
+  {
+    "file": "Perc_Clave_01.wav",
+    "name": "Clave 01",
+    "category": "Percussion",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "clave",
+      "afro"
+    ],
+    "duration": 0.1
+  },
+  {
+    "file": "Bass_Sub_A1.wav",
+    "name": "Sub Bass A1",
+    "category": "Bass",
+    "bpm": null,
+    "key": "A",
+    "tags": [
+      "sub",
+      "deep"
+    ],
+    "duration": 1.1
+  },
+  {
+    "file": "Bass_Sub_C2.wav",
+    "name": "Sub Bass C2",
+    "category": "Bass",
+    "bpm": null,
+    "key": "C",
+    "tags": [
+      "sub",
+      "deep"
+    ],
+    "duration": 1.1
+  },
+  {
+    "file": "Bass_Sub_F1.wav",
+    "name": "Sub Bass F1",
+    "category": "Bass",
+    "bpm": null,
+    "key": "F",
+    "tags": [
+      "sub",
+      "deep"
+    ],
+    "duration": 1.1
+  },
+  {
+    "file": "Bass_Sub_G1.wav",
+    "name": "Sub Bass G1",
+    "category": "Bass",
+    "bpm": null,
+    "key": "G",
+    "tags": [
+      "sub",
+      "deep"
+    ],
+    "duration": 1.1
+  },
+  {
+    "file": "Bass_Saw_A1.wav",
+    "name": "Saw Bass A1",
+    "category": "Bass",
+    "bpm": null,
+    "key": "A",
+    "tags": [
+      "saw",
+      "edm"
+    ],
+    "duration": 1.1
+  },
+  {
+    "file": "Bass_Saw_C2.wav",
+    "name": "Saw Bass C2",
+    "category": "Bass",
+    "bpm": null,
+    "key": "C",
+    "tags": [
+      "saw",
+      "edm"
+    ],
+    "duration": 1.1
+  },
+  {
+    "file": "Bass_Square_F2.wav",
+    "name": "Square Bass F2",
+    "category": "Bass",
+    "bpm": null,
+    "key": "F",
+    "tags": [
+      "square",
+      "house"
+    ],
+    "duration": 1.1
+  },
+  {
+    "file": "Bass_Reese_G1.wav",
+    "name": "Reese Bass G1",
+    "category": "Bass",
+    "bpm": null,
+    "key": "G",
+    "tags": [
+      "reese",
+      "techno"
+    ],
+    "duration": 1.1
+  },
+  {
+    "file": "Bass_Pluck_D2.wav",
+    "name": "Pluck Bass D2",
+    "category": "Bass",
+    "bpm": null,
+    "key": "D",
+    "tags": [
+      "pluck",
+      "melodic"
+    ],
+    "duration": 1.1
+  },
+  {
+    "file": "Bass_Saw_Eb2.wav",
+    "name": "Saw Bass Eb2",
+    "category": "Bass",
+    "bpm": null,
+    "key": "Eb",
+    "tags": [
+      "saw",
+      "melodic-techno"
+    ],
+    "duration": 1.1
+  },
+  {
+    "file": "Loop_Melodic_124BPM_Am_01.wav",
+    "name": "Melodic Loop Am 124",
+    "category": "Melodic Loop",
+    "bpm": 124,
+    "key": "Am",
+    "tags": [
+      "melodic-techno",
+      "arp",
+      "emotional"
+    ],
+    "duration": 7.74
+  },
+  {
+    "file": "Loop_Melodic_122BPM_Cm_01.wav",
+    "name": "Melodic Loop Cm 122",
+    "category": "Melodic Loop",
+    "bpm": 122,
+    "key": "Cm",
+    "tags": [
+      "melodic-techno",
+      "pad",
+      "arp"
+    ],
+    "duration": 7.87
+  },
+  {
+    "file": "Loop_Melodic_120BPM_Fm_01.wav",
+    "name": "Melodic Loop Fm 120",
+    "category": "Melodic Loop",
+    "bpm": 120,
+    "key": "Fm",
+    "tags": [
+      "afro-house",
+      "pad",
+      "deep"
+    ],
+    "duration": 8.0
+  },
+  {
+    "file": "Loop_Melodic_126BPM_Gm_01.wav",
+    "name": "Melodic Loop Gm 126",
+    "category": "Melodic Loop",
+    "bpm": 126,
+    "key": "Gm",
+    "tags": [
+      "melodic-techno",
+      "arp",
+      "driving"
+    ],
+    "duration": 7.62
+  },
+  {
+    "file": "Loop_Melodic_123BPM_Dm_01.wav",
+    "name": "Melodic Loop Dm 123",
+    "category": "Melodic Loop",
+    "bpm": 123,
+    "key": "Dm",
+    "tags": [
+      "melodic-techno",
+      "pad",
+      "atmospheric"
+    ],
+    "duration": 3.9
+  },
+  {
+    "file": "Loop_Melodic_125BPM_Em_01.wav",
+    "name": "Melodic Loop Em 125",
+    "category": "Melodic Loop",
+    "bpm": 125,
+    "key": "Em",
+    "tags": [
+      "melodic-techno",
+      "arp",
+      "uplifting"
+    ],
+    "duration": 7.68
+  },
+  {
+    "file": "Loop_Melodic_121BPM_Am_02.wav",
+    "name": "Afro Pluck Loop Am 121",
+    "category": "Melodic Loop",
+    "bpm": 121,
+    "key": "Am",
+    "tags": [
+      "afro-house",
+      "pluck",
+      "groove"
+    ],
+    "duration": 7.93
+  },
+  {
+    "file": "Loop_Melodic_127BPM_Cm_02.wav",
+    "name": "Melodic Loop Cm 127",
+    "category": "Melodic Loop",
+    "bpm": 127,
+    "key": "Cm",
+    "tags": [
+      "melodic-techno",
+      "arp",
+      "dark"
+    ],
+    "duration": 7.56
+  },
+  {
+    "file": "Loop_Melodic_120BPM_Gm_02.wav",
+    "name": "Afro Pluck Loop Gm 120",
+    "category": "Melodic Loop",
+    "bpm": 120,
+    "key": "Gm",
+    "tags": [
+      "afro-house",
+      "pluck",
+      "warm"
+    ],
+    "duration": 4.0
+  },
+  {
+    "file": "Loop_Melodic_128BPM_Dm_02.wav",
+    "name": "Melodic Loop Dm 128",
+    "category": "Melodic Loop",
+    "bpm": 128,
+    "key": "Dm",
+    "tags": [
+      "melodic-techno",
+      "pad",
+      "arp",
+      "peak-time"
+    ],
+    "duration": 7.5
+  },
+  {
+    "file": "Loop_Drums_124BPM_01.wav",
+    "name": "Techno Drums 124",
+    "category": "Drum Loop",
+    "bpm": 124,
+    "key": null,
+    "tags": [
+      "techno",
+      "four-on-the-floor"
+    ],
+    "duration": 7.74
+  },
+  {
+    "file": "Loop_Drums_122BPM_01.wav",
+    "name": "Afro Drums 122",
+    "category": "Drum Loop",
+    "bpm": 122,
+    "key": null,
+    "tags": [
+      "afro-house",
+      "groove",
+      "percussion"
+    ],
+    "duration": 7.87
+  },
+  {
+    "file": "Loop_Drums_120BPM_01.wav",
+    "name": "Deep House Drums 120",
+    "category": "Drum Loop",
+    "bpm": 120,
+    "key": null,
+    "tags": [
+      "deep-house",
+      "groove"
+    ],
+    "duration": 4.0
+  },
+  {
+    "file": "Loop_Drums_126BPM_01.wav",
+    "name": "Driving Techno Drums 126",
+    "category": "Drum Loop",
+    "bpm": 126,
+    "key": null,
+    "tags": [
+      "techno",
+      "driving",
+      "peak-time"
+    ],
+    "duration": 7.62
+  },
+  {
+    "file": "Loop_Drums_121BPM_01.wav",
+    "name": "Afro Groove Drums 121",
+    "category": "Drum Loop",
+    "bpm": 121,
+    "key": null,
+    "tags": [
+      "afro-house",
+      "groove",
+      "syncopated"
+    ],
+    "duration": 7.93
+  },
+  {
+    "file": "Loop_Drums_125BPM_01.wav",
+    "name": "Melodic Techno Drums 125",
+    "category": "Drum Loop",
+    "bpm": 125,
+    "key": null,
+    "tags": [
+      "melodic-techno",
+      "groove"
+    ],
+    "duration": 7.68
+  },
+  {
+    "file": "Loop_Drums_123BPM_01.wav",
+    "name": "House Drums 123",
+    "category": "Drum Loop",
+    "bpm": 123,
+    "key": null,
+    "tags": [
+      "house",
+      "classic"
+    ],
+    "duration": 3.9
+  },
+  {
+    "file": "Loop_Drums_128BPM_01.wav",
+    "name": "Peak Techno Drums 128",
+    "category": "Drum Loop",
+    "bpm": 128,
+    "key": null,
+    "tags": [
+      "techno",
+      "peak-time",
+      "driving"
+    ],
+    "duration": 7.5
+  },
+  {
+    "file": "FX_Riser_Noise_01.wav",
+    "name": "Noise Riser 01",
+    "category": "FX",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "riser",
+      "build-up",
+      "transition"
+    ],
+    "duration": 2.72
+  },
+  {
+    "file": "FX_Riser_Tonal_01.wav",
+    "name": "Tonal Riser 01",
+    "category": "FX",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "riser",
+      "build-up",
+      "tonal"
+    ],
+    "duration": 2.46
+  },
+  {
+    "file": "FX_Downlifter_01.wav",
+    "name": "Downlifter 01",
+    "category": "FX",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "downlifter",
+      "transition"
+    ],
+    "duration": 2.47
+  },
+  {
+    "file": "FX_Impact_01.wav",
+    "name": "Impact 01",
+    "category": "FX",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "impact",
+      "drop",
+      "hit"
+    ],
+    "duration": 1.6
+  },
+  {
+    "file": "FX_SubDrop_01.wav",
+    "name": "Sub Drop 01",
+    "category": "FX",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "sub",
+      "drop",
+      "impact"
+    ],
+    "duration": 1.8
+  },
+  {
+    "file": "FX_ReverseCrash_01.wav",
+    "name": "Reverse Crash 01",
+    "category": "FX",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "reverse",
+      "crash",
+      "build-up"
+    ],
+    "duration": 1.85
+  },
+  {
+    "file": "FX_SweepUp_01.wav",
+    "name": "Sweep Up 01",
+    "category": "FX",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "sweep",
+      "transition"
+    ],
+    "duration": 1.0
+  },
+  {
+    "file": "FX_NoiseFall_01.wav",
+    "name": "Noise Fall 01",
+    "category": "FX",
+    "bpm": null,
+    "key": null,
+    "tags": [
+      "fall",
+      "transition",
+      "downlifter"
+    ],
+    "duration": 1.5
+  }
+]
