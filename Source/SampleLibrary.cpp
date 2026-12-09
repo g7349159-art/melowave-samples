@@ -1,0 +1,297 @@
+#include "SampleLibrary.h"
+
+//==============================================================================
+SampleLibrary::SampleLibrary()
+    : juce::Thread ("MeloWave sample scanner")
+{
+    formatManager.registerBasicFormats();
+
+    juce::PropertiesFile::Options options;
+    options.applicationName = "MeloWaveSamples";
+    options.folderName = "MeloWaveSamples";
+    options.filenameSuffix = ".settings";
+    options.osxLibrarySubFolder = "Application Support";
+    properties = std::make_unique<juce::PropertiesFile> (options);
+
+    for (auto& path : juce::StringArray::fromTokens (properties->getValue ("favourites"), "|", ""))
+        if (path.isNotEmpty())
+            favouritePaths.add (path);
+
+    for (auto& path : juce::StringArray::fromTokens (properties->getValue ("folders"), "|", ""))
+        if (path.isNotEmpty())
+            userFolders.add (juce::File (path));
+}
+
+SampleLibrary::~SampleLibrary()
+{
+    stopThread (2000);
+}
+
+//==============================================================================
+juce::Array<juce::File> SampleLibrary::getSearchRoots() const
+{
+    juce::Array<juce::File> roots;
+
+    auto exeDir = juce::File::getSpecialLocation (juce::File::currentExecutableFile)
+                      .getParentDirectory();
+
+    // Next to the plugin/app binary (and a few levels up, for plugin bundles).
+    for (auto dir = exeDir; dir != juce::File(); dir = dir.getParentDirectory())
+    {
+        auto candidate = dir.getChildFile ("Samples");
+        if (candidate.isDirectory() && ! roots.contains (candidate))
+            roots.add (candidate);
+
+        if (dir == dir.getParentDirectory())
+            break;
+    }
+
+    auto documents = juce::File::getSpecialLocation (juce::File::userDocumentsDirectory)
+                         .getChildFile ("MeloWaveSamples")
+                         .getChildFile ("Samples");
+    if (documents.isDirectory() && ! roots.contains (documents))
+        roots.add (documents);
+
+    for (auto& folder : userFolders)
+        if (folder.isDirectory() && ! roots.contains (folder))
+            roots.add (folder);
+
+    return roots;
+}
+
+void SampleLibrary::addFolder (const juce::File& folder)
+{
+    if (! folder.isDirectory() || userFolders.contains (folder))
+        return;
+
+    userFolders.add (folder);
+
+    juce::StringArray paths;
+    for (auto& f : userFolders)
+        paths.add (f.getFullPathName());
+
+    properties->setValue ("folders", paths.joinIntoString ("|"));
+    properties->saveIfNeeded();
+
+    startScan();
+}
+
+//==============================================================================
+bool SampleLibrary::isFavourite (const juce::File& file) const
+{
+    return favouritePaths.contains (file.getFullPathName());
+}
+
+void SampleLibrary::toggleFavourite (const juce::File& file)
+{
+    auto path = file.getFullPathName();
+
+    if (favouritePaths.contains (path))
+        favouritePaths.removeString (path);
+    else
+        favouritePaths.add (path);
+
+    properties->setValue ("favourites", favouritePaths.joinIntoString ("|"));
+    properties->saveIfNeeded();
+
+    if (onLibraryChanged)
+        onLibraryChanged();
+}
+
+//==============================================================================
+juce::StringArray SampleLibrary::getCategories() const
+{
+    juce::StringArray categories;
+    for (auto& s : samples)
+        if (s.category.isNotEmpty())
+            categories.addIfNotAlreadyThere (s.category);
+
+    categories.sort (true);
+    return categories;
+}
+
+juce::StringArray SampleLibrary::getKeys() const
+{
+    juce::StringArray keys;
+    for (auto& s : samples)
+        if (s.key.isNotEmpty())
+            keys.addIfNotAlreadyThere (s.key);
+
+    keys.sort (true);
+    return keys;
+}
+
+//==============================================================================
+void SampleLibrary::startScan()
+{
+    if (! isThreadRunning())
+        startThread();
+}
+
+void SampleLibrary::run()
+{
+    juce::Array<SampleInfo> results;
+
+    for (auto& root : getSearchRoots())
+    {
+        if (threadShouldExit())
+            return;
+
+        scanRoot (root, results);
+    }
+
+    std::sort (results.begin(), results.end(),
+               [] (const SampleInfo& a, const SampleInfo& b)
+               {
+                   auto byCategory = a.category.compareIgnoreCase (b.category);
+                   return byCategory != 0 ? byCategory < 0
+                                          : a.name.compareIgnoreCase (b.name) < 0;
+               });
+
+    juce::MessageManager::callAsync ([this, results]
+    {
+        samples = results;
+        if (onLibraryChanged)
+            onLibraryChanged();
+    });
+}
+
+void SampleLibrary::scanRoot (const juce::File& root, juce::Array<SampleInfo>& results)
+{
+    std::map<juce::String, SampleInfo> metadata;
+    loadMetadata (root, metadata);
+
+    auto files = root.findChildFiles (juce::File::findFiles, true,
+                                      "*.wav;*.aif;*.aiff;*.flac;*.mp3;*.ogg");
+
+    for (auto& file : files)
+    {
+        if (threadShouldExit())
+            return;
+
+        SampleInfo info;
+        info.file = file;
+        info.name = file.getFileNameWithoutExtension();
+
+        auto relative = file.getRelativePathFrom (root).replaceCharacter ('\\', '/');
+        auto it = metadata.find (relative);
+        if (it == metadata.end())
+            it = metadata.find (file.getFileName());
+
+        if (it != metadata.end())
+        {
+            info.name = it->second.name.isNotEmpty() ? it->second.name : info.name;
+            info.category = it->second.category;
+            info.key = it->second.key;
+            info.bpm = it->second.bpm;
+            info.tags = it->second.tags;
+        }
+
+        if (info.category.isEmpty())
+            info.category = guessCategory (file);
+
+        parseNameHints (info);
+
+        if (auto reader = std::unique_ptr<juce::AudioFormatReader> (formatManager.createReaderFor (file)))
+            if (reader->sampleRate > 0)
+                info.durationSeconds = (double) reader->lengthInSamples / reader->sampleRate;
+
+        results.add (info);
+    }
+}
+
+void SampleLibrary::loadMetadata (const juce::File& root,
+                                  std::map<juce::String, SampleInfo>& byRelativePath)
+{
+    auto metadataFile = root.getChildFile ("metadata.json");
+    if (! metadataFile.existsAsFile())
+        return;
+
+    auto parsed = juce::JSON::parse (metadataFile.loadFileAsString());
+    auto* array = parsed.getArray();
+    if (array == nullptr)
+        return;
+
+    for (auto& entry : *array)
+    {
+        if (auto* obj = entry.getDynamicObject())
+        {
+            SampleInfo info;
+            info.name = obj->getProperty ("name").toString();
+            info.category = obj->getProperty ("category").toString();
+            info.key = obj->getProperty ("key").toString();
+            info.bpm = (double) obj->getProperty ("bpm");
+
+            if (auto* tags = obj->getProperty ("tags").getArray())
+                for (auto& tag : *tags)
+                    info.tags.add (tag.toString());
+
+            auto relative = obj->getProperty ("file").toString().replaceCharacter ('\\', '/');
+            if (relative.isNotEmpty())
+                byRelativePath[relative] = info;
+        }
+    }
+}
+
+//==============================================================================
+juce::String SampleLibrary::guessCategory (const juce::File& file)
+{
+    auto parent = file.getParentDirectory().getFileName();
+    auto name = file.getFileNameWithoutExtension().toLowerCase();
+    auto haystack = (parent + " " + name).toLowerCase();
+
+    if (haystack.contains ("kick")) return "Kicks";
+    if (haystack.contains ("snare")) return "Snares";
+    if (haystack.contains ("clap")) return "Claps";
+    if (haystack.contains ("hat")) return "Hats";
+    if (haystack.contains ("perc") || haystack.contains ("shaker")
+        || haystack.contains ("conga") || haystack.contains ("tamb")) return "Percussion";
+    if (haystack.contains ("bass")) return "Bass";
+    if (haystack.contains ("drum") && haystack.contains ("loop")) return "Drum Loops";
+    if (haystack.contains ("loop")) return "Melodic Loops";
+    if (haystack.contains ("fx") || haystack.contains ("riser")
+        || haystack.contains ("impact") || haystack.contains ("sweep")) return "FX";
+
+    return parent.isNotEmpty() ? parent : "Samples";
+}
+
+void SampleLibrary::parseNameHints (SampleInfo& info)
+{
+    auto name = info.file.getFileNameWithoutExtension();
+
+    if (info.bpm <= 0.0)
+    {
+        // Look for a "<number>BPM" pattern, e.g. "124BPM".
+        for (int i = 0; i + 3 < name.length(); ++i)
+        {
+            if (name.substring (i, i + 3).equalsIgnoreCase ("bpm"))
+            {
+                int j = i - 1;
+                while (j >= 0 && juce::CharacterFunctions::isDigit (name[j]))
+                    --j;
+
+                auto bpm = name.substring (j + 1, i).getDoubleValue();
+                if (bpm >= 40.0 && bpm <= 240.0)
+                    info.bpm = bpm;
+                break;
+            }
+        }
+    }
+
+    if (info.key.isEmpty())
+    {
+        static const char* keys[] = { "C#m", "D#m", "F#m", "G#m", "A#m",
+                                      "Cm", "Dm", "Em", "Fm", "Gm", "Am", "Bm",
+                                      "C#", "D#", "F#", "G#", "A#",
+                                      "C", "D", "E", "F", "G", "A", "B" };
+
+        auto tokens = juce::StringArray::fromTokens (name, "_- ", "");
+        for (auto& token : tokens)
+            for (auto* k : keys)
+                if (token == k)
+                {
+                    info.key = k;
+                    return;
+                }
+    }
+}
