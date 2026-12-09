@@ -1,0 +1,7 @@
+build/
+libs/JUCE/
+*.user
+.DS_Store
+# Sample WAVs are generated deterministically by tools/generate_samples.py
+# (locally and in CI); only metadata + license are tracked.
+Samples/*.wav
