@@ -28,13 +28,21 @@ Built with [JUCE](https://juce.com) by [MeloWave Studio](https://melowawestudio.
 
 Grab the latest build from the [Releases](../../releases) page:
 
-- **Windows**: unzip, copy `MeloWave Samples.vst3` to
-  `C:\Program Files\Common Files\VST3\` and keep the `Samples` folder next to it.
+- **Windows**: unzip the archive and run `install-windows.bat` — it asks for
+  administrator rights and copies the plugin and the `Samples` folder into
+  `C:\Program Files\Common Files\VST3\` for you. (Manual alternative: copy
+  `MeloWave Samples.vst3` there yourself, keeping `Samples` next to it.)
 - **macOS**: copy `MeloWave Samples.vst3` to `/Library/Audio/Plug-Ins/VST3/`
   (or the `.component` to `/Library/Audio/Plug-Ins/Components/`), keeping the
   `Samples` folder next to it.
 - **Linux**: copy `MeloWave Samples.vst3` to `~/.vst3/`, keeping the
   `Samples` folder next to it.
+
+Then rescan plugins in your DAW so **MeloWave Samples** shows up:
+
+- **FL Studio**: Options → Manage plugins → Find more plugins.
+- **Ableton Live**: Preferences → Plug-ins → Rescan.
+- **Cubase**: Studio → VST Plug-in Manager → Rescan.
 
 The plugin looks for its sample bank in a `Samples` folder next to the plugin
 binary (and in `Documents/MeloWaveSamples/Samples`). You can always add more
