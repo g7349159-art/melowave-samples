@@ -57,6 +57,7 @@ jobs:
           cp -R build/MeloWaveSamples_artefacts/Release/AU/* dist/ || true
           cp -R Samples dist/Samples
           cp README.md LICENSE dist/
+          cp install-windows.bat dist/ || true
           ls -R dist | head -50
 
       - name: Upload artefact
