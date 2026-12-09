@@ -45,8 +45,13 @@ public:
 
 private:
     void run() override;
-    void scanRoot (const juce::File& root, juce::Array<SampleInfo>& results);
-    void loadMetadata (const juce::File& root, std::map<juce::String, SampleInfo>& byRelativePath);
+    void scanRoot (const juce::File& root, juce::Array<SampleInfo>& results,
+                   std::set<juce::String>& seenPaths);
+    /** Loads every metadata.json found under root (one per pack folder),
+        keyed by path relative to root, plus a unique-filename fallback. */
+    void loadMetadata (const juce::File& root,
+                       std::map<juce::String, SampleInfo>& byRelativePath,
+                       std::map<juce::String, SampleInfo>& byUniqueFileName);
     static juce::String guessCategory (const juce::File& file);
     static void parseNameHints (SampleInfo& info);
 
