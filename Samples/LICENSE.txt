@@ -1,0 +1,12 @@
+MeloWave Samples — Licence
+============================
+
+Tous les samples contenus dans ce dossier sont des créations originales
+générées par synthèse procédurale (script tools/generate_samples.py).
+Aucun enregistrement existant et aucun sample tiers n'ont été utilisés.
+
+Ces samples sont placés sous licence CC0 1.0 (domaine public) :
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Vous pouvez les utiliser librement, y compris à des fins commerciales,
+les modifier et les redistribuer, sans attribution obligatoire.
