@@ -5,3 +5,6 @@ libs/JUCE/
 # Sample WAVs are generated deterministically by tools/generate_samples.py
 # (locally and in CI); only metadata + license are tracked.
 Samples/*.wav
+# Extended 40k library packs (tools/generate_pack.py) are release assets,
+# never tracked in git.
+packs/
