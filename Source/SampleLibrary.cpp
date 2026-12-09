@@ -131,13 +131,14 @@ void SampleLibrary::startScan()
 void SampleLibrary::run()
 {
     juce::Array<SampleInfo> results;
+    std::set<juce::String> seenPaths;
 
     for (auto& root : getSearchRoots())
     {
         if (threadShouldExit())
             return;
 
-        scanRoot (root, results);
+        scanRoot (root, results, seenPaths);
     }
 
     std::sort (results.begin(), results.end(),
@@ -156,10 +157,12 @@ void SampleLibrary::run()
     });
 }
 
-void SampleLibrary::scanRoot (const juce::File& root, juce::Array<SampleInfo>& results)
+void SampleLibrary::scanRoot (const juce::File& root, juce::Array<SampleInfo>& results,
+                              std::set<juce::String>& seenPaths)
 {
-    std::map<juce::String, SampleInfo> metadata;
-    loadMetadata (root, metadata);
+    std::map<juce::String, SampleInfo> metadataByPath;
+    std::map<juce::String, SampleInfo> metadataByFileName;
+    loadMetadata (root, metadataByPath, metadataByFileName);
 
     auto files = root.findChildFiles (juce::File::findFiles, true,
                                       "*.wav;*.aif;*.aiff;*.flac;*.mp3;*.ogg");
@@ -169,22 +172,29 @@ void SampleLibrary::scanRoot (const juce::File& root, juce::Array<SampleInfo>& r
         if (threadShouldExit())
             return;
 
+        if (! seenPaths.insert (file.getFullPathName()).second)
+            continue;
+
         SampleInfo info;
         info.file = file;
         info.name = file.getFileNameWithoutExtension();
 
         auto relative = file.getRelativePathFrom (root).replaceCharacter ('\\', '/');
-        auto it = metadata.find (relative);
-        if (it == metadata.end())
-            it = metadata.find (file.getFileName());
+        const SampleInfo* meta = nullptr;
 
-        if (it != metadata.end())
+        if (auto it = metadataByPath.find (relative); it != metadataByPath.end())
+            meta = &it->second;
+        else if (auto it = metadataByFileName.find (file.getFileName()); it != metadataByFileName.end())
+            meta = &it->second;
+
+        if (meta != nullptr)
         {
-            info.name = it->second.name.isNotEmpty() ? it->second.name : info.name;
-            info.category = it->second.category;
-            info.key = it->second.key;
-            info.bpm = it->second.bpm;
-            info.tags = it->second.tags;
+            info.name = meta->name.isNotEmpty() ? meta->name : info.name;
+            info.category = meta->category;
+            info.key = meta->key;
+            info.bpm = meta->bpm;
+            info.tags = meta->tags;
+            info.durationSeconds = meta->durationSeconds;
         }
 
         if (info.category.isEmpty())
@@ -192,43 +202,71 @@ void SampleLibrary::scanRoot (const juce::File& root, juce::Array<SampleInfo>& r
 
         parseNameHints (info);
 
-        if (auto reader = std::unique_ptr<juce::AudioFormatReader> (formatManager.createReaderFor (file)))
-            if (reader->sampleRate > 0)
-                info.durationSeconds = (double) reader->lengthInSamples / reader->sampleRate;
+        // Metadata duration avoids opening every file (matters at 40k scale).
+        if (info.durationSeconds <= 0.0)
+            if (auto reader = std::unique_ptr<juce::AudioFormatReader> (formatManager.createReaderFor (file)))
+                if (reader->sampleRate > 0)
+                    info.durationSeconds = (double) reader->lengthInSamples / reader->sampleRate;
 
         results.add (info);
     }
 }
 
 void SampleLibrary::loadMetadata (const juce::File& root,
-                                  std::map<juce::String, SampleInfo>& byRelativePath)
+                                  std::map<juce::String, SampleInfo>& byRelativePath,
+                                  std::map<juce::String, SampleInfo>& byUniqueFileName)
 {
-    auto metadataFile = root.getChildFile ("metadata.json");
-    if (! metadataFile.existsAsFile())
-        return;
+    std::set<juce::String> ambiguousFileNames;
 
-    auto parsed = juce::JSON::parse (metadataFile.loadFileAsString());
-    auto* array = parsed.getArray();
-    if (array == nullptr)
-        return;
-
-    for (auto& entry : *array)
+    // One metadata.json per pack folder, anywhere under the scanned root.
+    for (auto& metadataFile : root.findChildFiles (juce::File::findFiles, true, "metadata.json"))
     {
-        if (auto* obj = entry.getDynamicObject())
+        auto parsed = juce::JSON::parse (metadataFile.loadFileAsString());
+        auto* array = parsed.getArray();
+        if (array == nullptr)
+            continue;
+
+        auto packDir = metadataFile.getParentDirectory();
+        auto packRelative = packDir == root ? juce::String()
+                                            : packDir.getRelativePathFrom (root)
+                                                  .replaceCharacter ('\\', '/') + "/";
+
+        for (auto& entry : *array)
         {
+            auto* obj = entry.getDynamicObject();
+            if (obj == nullptr)
+                continue;
+
             SampleInfo info;
             info.name = obj->getProperty ("name").toString();
             info.category = obj->getProperty ("category").toString();
             info.key = obj->getProperty ("key").toString();
             info.bpm = (double) obj->getProperty ("bpm");
+            info.durationSeconds = (double) obj->getProperty ("duration");
 
             if (auto* tags = obj->getProperty ("tags").getArray())
                 for (auto& tag : *tags)
                     info.tags.add (tag.toString());
 
-            auto relative = obj->getProperty ("file").toString().replaceCharacter ('\\', '/');
-            if (relative.isNotEmpty())
-                byRelativePath[relative] = info;
+            auto fileField = obj->getProperty ("file").toString().replaceCharacter ('\\', '/');
+            if (fileField.isEmpty())
+                continue;
+
+            byRelativePath[packRelative + fileField] = info;
+
+            auto fileName = juce::File (fileField).getFileName();
+            if (ambiguousFileNames.count (fileName) == 0)
+            {
+                if (byUniqueFileName.count (fileName) > 0)
+                {
+                    byUniqueFileName.erase (fileName);
+                    ambiguousFileNames.insert (fileName);
+                }
+                else
+                {
+                    byUniqueFileName[fileName] = info;
+                }
+            }
         }
     }
 }
@@ -240,15 +278,25 @@ juce::String SampleLibrary::guessCategory (const juce::File& file)
     auto name = file.getFileNameWithoutExtension().toLowerCase();
     auto haystack = (parent + " " + name).toLowerCase();
 
-    if (haystack.contains ("kick")) return "Kicks";
-    if (haystack.contains ("snare")) return "Snares";
-    if (haystack.contains ("clap")) return "Claps";
-    if (haystack.contains ("hat")) return "Hats";
+    if (haystack.contains ("kick")) return "Kick";
+    if (haystack.contains ("snare")) return "Snare";
+    if (haystack.contains ("clap")) return "Clap";
+    if (haystack.contains ("hat")) return "Hat";
+    if (haystack.contains ("tom")) return "Tom";
     if (haystack.contains ("perc") || haystack.contains ("shaker")
         || haystack.contains ("conga") || haystack.contains ("tamb")) return "Percussion";
+    if (haystack.contains ("bass") && haystack.contains ("loop")) return "Bass Loop";
     if (haystack.contains ("bass")) return "Bass";
-    if (haystack.contains ("drum") && haystack.contains ("loop")) return "Drum Loops";
-    if (haystack.contains ("loop")) return "Melodic Loops";
+    if (haystack.contains ("choir")) return "Choir Pad";
+    if (haystack.contains ("voice") || haystack.contains ("vocal"))
+        return haystack.contains ("chop") ? "Voice Chop" : "Voice Phrase";
+    if (haystack.contains ("lead"))
+        return haystack.contains ("note") ? "Lead Note" : "Lead";
+    if (haystack.contains ("pluck")) return "Pluck";
+    if (haystack.contains ("arp") || haystack.contains ("keys")) return "Arp & Keys";
+    if (haystack.contains ("pad") || haystack.contains ("chord")) return "Pad & Chords";
+    if (haystack.contains ("drum") && haystack.contains ("loop")) return "Drum Loop";
+    if (haystack.contains ("loop")) return "Melodic Loop";
     if (haystack.contains ("fx") || haystack.contains ("riser")
         || haystack.contains ("impact") || haystack.contains ("sweep")) return "FX";
 
